@@ -1,0 +1,22 @@
+services:
+  api:
+    image: node:20-bookworm
+    working_dir: /workspace
+    command: bash -lc "npm install && npm run dev -w @agentforge/api"
+    environment:
+      PORT: 4317
+    ports:
+      - "4317:4317"
+    volumes:
+      - .:/workspace
+
+  web:
+    image: node:20-bookworm
+    working_dir: /workspace
+    command: bash -lc "npm install && npm run dev -w @agentforge/web"
+    ports:
+      - "5173:5173"
+    volumes:
+      - .:/workspace
+    depends_on:
+      - api

@@ -1,0 +1,25 @@
+{
+  "name": "agentforge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI agent evaluation and orchestration platform for software teams.",
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev -w @agentforge/api & npm run dev -w @agentforge/web",
+    "build": "npm run build -w @agentforge/domain && npm run build -w @agentforge/api && npm run build -w @agentforge/web",
+    "test": "npm run test -w @agentforge/domain",
+    "lint": "npm run lint --workspaces --if-present",
+    "typecheck": "npm run build -w @agentforge/domain && npm run typecheck -w @agentforge/api && npm run typecheck -w @agentforge/web"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "typescript": "^5.8.3",
+    "vitest": "^3.2.4"
+  }
+}
