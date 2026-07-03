@@ -12,10 +12,12 @@
   "dependencies": {
     "@agentforge/domain": "0.1.0",
     "@fastify/cors": "^11.0.1",
-    "fastify": "^5.4.0"
+    "fastify": "^5.4.0",
+    "pg": "^8.13.1"
   },
   "devDependencies": {
     "@types/node": "^24.0.10",
+    "@types/pg": "^8.11.11",
     "tsx": "^4.20.3",
     "typescript": "^5.8.3"
   }

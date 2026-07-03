@@ -1,15 +1,13 @@
 import cors from "@fastify/cors";
 import Fastify from "fastify";
-import {
-  seedEvalCases,
-  seedEvalRun,
-  seedPromptVersions,
-  seedTasks
-} from "@agentforge/domain";
+import { createWorkspaceRepository } from "./repositories/create-workspace-repository.js";
 
 const app = Fastify({
   logger: true
 });
+const workspaceRepository = createWorkspaceRepository();
+
+await workspaceRepository.initialize();
 
 await app.register(cors, {
   origin: true
@@ -21,28 +19,20 @@ app.get("/health", async () => ({
 }));
 
 app.get("/api/workspace", async () => ({
-  tasks: seedTasks,
-  promptVersions: seedPromptVersions,
-  evalCases: seedEvalCases,
-  evalRuns: [seedEvalRun]
+  ...(await workspaceRepository.getWorkspace())
 }));
 
 app.get("/api/tasks/:taskId/summary", async (request, reply) => {
   const { taskId } = request.params as { taskId: string };
-  const task = seedTasks.find((candidate) => candidate.id === taskId);
+  const summary = await workspaceRepository.getTaskSummary(taskId);
 
-  if (!task) {
+  if (!summary) {
     return reply.code(404).send({
       message: "Task not found"
     });
   }
 
-  return {
-    task,
-    promptVersions: seedPromptVersions.filter((prompt) => prompt.taskId === taskId),
-    evalCases: seedEvalCases.filter((evalCase) => evalCase.taskId === taskId),
-    latestRun: seedEvalRun.taskId === taskId ? seedEvalRun : null
-  };
+  return summary;
 });
 
 const port = Number(process.env.PORT ?? 4317);

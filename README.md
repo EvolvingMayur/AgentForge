@@ -23,6 +23,7 @@ This first version includes:
 - Shared domain model for agent tasks, prompt versions, eval cases, eval runs, score, cost, and latency.
 - Deterministic scoring logic with tests.
 - Fastify API exposing a seeded AgentForge workspace.
+- PostgreSQL-backed repository with schema bootstrap and in-memory fallback.
 - React dashboard summarizing agent quality, failures, cost, and latency.
 - Recruiter-facing architecture and roadmap documentation.
 
@@ -38,7 +39,7 @@ docs/
   architecture.md
 ```
 
-The first implementation uses seeded in-memory data so the product shape is easy to review. The code is organized so persistence can move behind a repository layer in the next slice without changing the public domain model.
+The API uses a repository boundary so storage can evolve without changing the public domain model. Docker Compose runs PostgreSQL by default; local API development without `DATABASE_URL` falls back to seeded in-memory data.
 
 ## Tech Stack
 
@@ -47,6 +48,7 @@ The first implementation uses seeded in-memory data so the product shape is easy
 - React
 - Vite
 - Vitest
+- PostgreSQL
 
 ## Local Development
 
@@ -85,7 +87,6 @@ AgentForge demonstrates practical AI engineering beyond chatbot demos: evaluatio
 
 ## Roadmap
 
-- Add persistent storage with PostgreSQL.
 - Add model/provider adapters for OpenAI-compatible APIs.
 - Add authenticated workspaces and role-based access.
 - Add run history charts and prompt comparison views.
