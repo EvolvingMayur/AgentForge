@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/apps/" />
+  <Folder Name="/apps/api-dotnet/">
+    <Project Path="apps/api-dotnet/AgentForge.Api.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/AgentForge.Api.Tests/AgentForge.Api.Tests.csproj" />
+  </Folder>
+</Solution>
